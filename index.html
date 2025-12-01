@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free3DModels | Бесплатные 3D модели для разработчиков игр</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #1a6b3c;
+            --secondary-green: #2e8b57;
+            --light-green: #3cb371;
+            --accent-green: #7cfc00;
+            --dark-green: #0d4d2a;
+            --bg-light: #f5f9f7;
+            --text-dark: #333;
+            --text-light: #f5f5f5;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent-green);
+            font-size: 2.2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        nav a:hover {
+            color: var(--accent-green);
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 30px;
+            padding: 8px 15px;
+            width: 250px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 5px;
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: var(--primary-green);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 107, 60, 0.85), rgba(26, 107, 60, 0.9)), url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: var(--dark-green);
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-button:hover {
+            background-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 2rem;
+            color: var(--dark-green);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent-green);
+            margin: 10px auto;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-img {
+            height: 180px;
+            background-color: var(--light-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+        }
+
+        .category-info {
+            padding: 20px;
+        }
+
+        .category-info h3 {
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .model-count {
+            color: var(--secondary-green);
+            font-weight: 600;
+        }
+
+        /* Featured Models */
+        .models {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 4rem;
+        }
+
+        .model-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .model-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .model-img {
+            height: 200px;
+            background-color: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-green);
+        }
+
+        .model-info {
+            padding: 20px;
+        }
+
+        .model-info h3 {
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        .model-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .model-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background-color: #e8f5e9;
+            color: var(--secondary-green);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .download-btn {
+            display: block;
+            text-align: center;
+            background-color: var(--primary-green);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .download-btn:hover {
+            background-color: var(--dark-green);
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 5rem;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .feature {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .feature i {
+            font-size: 3rem;
+            color: var(--light-green);
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            color: var(--dark-green);
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: var(--text-light);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent-green);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-green);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent-green);
+            color: var(--dark-green);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .categories, .models {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                order: 1;
+            }
+            
+            .logo {
+                order: 0;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-bar {
+                order: 2;
+                margin-left: auto;
+                width: 200px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                padding: 0 10px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 4rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            
+            .categories, .models {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-bar {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>Free3DModels</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#categories">Категории</a></li>
+                    <li><a href="#models">Модели</a></li>
+                    <li><a href="#upload">Загрузить</a></li>
+                    <li><a href="#about">О нас</a></li>
+                </ul>
+            </nav>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Поиск 3D моделей...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Бесплатные 3D модели для разработчиков игр</h1>
+            <p>Огромная библиотека высококачественных 3D моделей, текстур и ассетов для ваших игровых проектов. Все модели доступны для коммерческого использования.</p>
+            <a href="#models" class="cta-button">Начать просмотр</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="container" id="categories">
+        <h2 class="section-title">Популярные категории</h2>
+        <div class="categories">
+            <div class="category-card">
+                <div class="category-img">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Персонажи</h3>
+                    <p>Герои, враги, NPC и другие игровые персонажи</p>
+                    <div class="model-count">1,234 модели</div>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Окружение</h3>
+                    <p>Деревья, здания, природа и объекты окружения</p>
+                    <div class="model-count">2,567 моделей</div>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Транспорт</h3>
+                    <p>Машины, самолеты, лодки и космические корабли</p>
+                    <div class="model-count">876 моделей</div>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img">
+                    <i class="fas fa-gun"></i>
+                </div>
+                <div class="category-info">
+                    <h3>Оружие</h3>
+                    <p>Мечи, пистолеты, луки и другое вооружение</p>
+                    <div class="model-count">543 модели</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Models Section -->
+    <section class="container" id="models">
+        <h2 class="section-title">Популярные модели</h2>
+        <div class="models">
+            <div class="model-card">
+                <div class="model-img">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="model-info">
+                    <h3>Кибер-солдат</h3>
+                    <p>Высокодетализированный кибернетический солдат с текстурами 4K и полной риггингом для анимации.</p>
+                    <div class="model-tags">
+                        <span class="tag">Персонаж</span>
+                        <span class="tag">Sci-Fi</span>
+                        <span class="tag">Риггинг</span>
+                    </div>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> Скачать бесплатно</a>
+                </div>
+            </div>
+            
+            <div class="model-card">
+                <div class="model-img">
+                    <i class="fas fa-fort-awesome"></i>
+                </div>
+                <div class="model-info">
+                    <h3>Средневековый замок</h3>
+                    <p>Полный набор моделей для средневекового замка с башнями, стенами и внутренними помещениями.</p>
+                    <div class="model-tags">
+                        <span class="tag">Окружение</span>
+                        <span class="tag">Фэнтези</span>
+                        <span class="tag">Набор</span>
+                    </div>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> Скачать бесплатно</a>
+                </div>
+            </div>
+            
+            <div class="model-card">
+                <div class="model-img">
+                    <i class="fas fa-space-shuttle"></i>
+                </div>
+                <div class="model-info">
+                    <h3>Космический истребитель</h3>
+                    <p>Детализированный космический корабль с текстурными картами и материалами PBR.</p>
+                    <div class="model-tags">
+                        <span class="tag">Транспорт</span>
+                        <span class="tag">Космос</span>
+                        <span class="tag">PBR</span>
+                    </div>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> Скачать бесплатно</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container">
+        <h2 class="section-title">Почему выбирают нас</h2>
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-gem"></i>
+                <h3>Высокое качество</h3>
+                <p>Все модели созданы профессиональными 3D-художниками и проверены на соответствие стандартам игровой индустрии.</p>
+            </div>
+            
+            <div class="feature">
+                <i class="fas fa-dollar-sign"></i>
+                <h3>Полностью бесплатно</h3>
+                <p>Все модели доступны бесплатно, даже для коммерческих проектов. Никаких скрытых платежей или подписок.</p>
+            </div>
+            
+            <div class="feature">
+                <i class="fas fa-file-export"></i>
+                <h3>Множество форматов</h3>
+                <p>FBX, OBJ, GLTF, Blender и другие популярные форматы. Готово к использованию в Unity, Unreal Engine и других движках.</p>
+            </div>
+            
+            <div class="feature">
+                <i class="fas fa-users"></i>
+                <h3>Активное сообщество</h3>
+                <p>Присоединяйтесь к нашему сообществу разработчиков, делитесь своими работами и получайте обратную связь.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Free3DModels</h3>
+                    <p>Крупнейшая библиотека бесплатных 3D моделей для разработчиков игр. Наша миссия - помочь инди-разработчикам и студиям создавать amazing игры без больших бюджетов на ассеты.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Категории</h3>
+                    <ul>
+                        <li><a href="#">Персонажи</a></li>
+                        <li><a href="#">Окружение</a></li>
+                        <li><a href="#">Транспорт</a></li>
+                        <li><a href="#">Оружие</a></li>
+                        <li><a href="#">Предметы</a></li>
+                        <li><a href="#">Животные</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Форматы</h3>
+                    <ul>
+                        <li><a href="#">FBX</a></li>
+                        <li><a href="#">OBJ</a></li>
+                        <li><a href="#">GLTF/GLB</a></li>
+                        <li><a href="#">Blender</a></li>
+                        <li><a href="#">Unity Package</a></li>
+                        <li><a href="#">Unreal Engine</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Полезные ссылки</h3>
+                    <ul>
+                        <li><a href="#">Лицензия</a></li>
+                        <li><a href="#">Условия использования</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Загрузить модель</a></li>
+                        <li><a href="#">Помощь и FAQ</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Free3DModels. Все права защищены. Все модели распространяются под лицензией CC0.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            
+            // Меняем иконку кнопки
+            const icon = mobileMenuBtn.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Закрытие меню при клике на ссылку
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+        
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Эффект при наведении на карточки моделей
+        const modelCards = document.querySelectorAll('.model-card');
+        modelCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('.model-img i');
+                icon.style.transform = 'scale(1.1) rotate(5deg)';
+                icon.style.transition = 'transform 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.model-img i');
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>
